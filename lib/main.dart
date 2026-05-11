@@ -1,11 +1,20 @@
 import 'package:flutter/material.dart';
 
 import 'package:provider/provider.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
 import 'movie_details.dart';
 import 'movie.dart';
 
-void main() {
+Future main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  var app = await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  print("\n\nConnected to Firebase App ${app.options.projectId}\n\n");
+
   runApp(const MyApp());
 }
 
@@ -57,28 +66,44 @@ class _MyHomePageState extends State<MyHomePage>
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
 
+      //added this
+      floatingActionButton: FloatingActionButton(
+        child: const Icon(Icons.add),
+        onPressed: () {
+          showDialog(context: context, builder: (context) {
+            return const MovieDetails();
+          });
+        },
+      ),
+
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
 
             //YOUR UI HERE
-            Expanded(
+            if (movieModel.loading) const CircularProgressIndicator() else Expanded(
               child: ListView.builder(
                   itemBuilder: (_, index) {
                     var movie = movieModel.items[index];
                     var image = movie.image;
-                    return ListTile(
-                      title: Text(movie.title),
-                      subtitle: Text("${movie.year} - ${movie.duration} Minutes"),
-                      leading: image != null ? Image.network(image) : null,
-
-                      onTap: () {
-                        Navigator.push(context, MaterialPageRoute(
-                            builder: (context) {
-                              return MovieDetails(id: index);
-                            }));
+                    return Dismissible(
+                      key: Key(movie.id),
+                      onDismissed: (direction) {
+                        movieModel.delete(movie.id);
                       },
+                      child: ListTile(
+                        title: Text(movie.title),
+                        subtitle: Text("${movie.year} - ${movie.duration} Minutes"),
+                        leading: image != null ? Image.network(image) : null,
+
+                        onTap: () {
+                          Navigator.push(context, MaterialPageRoute(
+                              builder: (context) {
+                                return MovieDetails(id: movie.id);
+                              }));
+                        },
+                      ),
                     );
                   },
                   itemCount: movieModel.items.length
