@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "620979801489",
+    "project_id": "test-quy-tute-5",
+    "storage_bucket": "test-quy-tute-5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:620979801489:android:be2df156f75ebfe76b9e30",
+        "android_client_info": {
+          "package_name": "au.edu.utas.kit305.tutorial05"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB8M-hSNmlC5VNiq5mqN9MybHhU7L6gatg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:620979801489:android:2eaf58fe045523ca6b9e30",
+        "android_client_info": {
+          "package_name": "au.utas.edu.leqh.tutorial12.tutorial_12"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB8M-hSNmlC5VNiq5mqN9MybHhU7L6gatg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:620979801489:android:1ebe5472bcfd80786b9e30",
+        "android_client_info": {
+          "package_name": "com.example.flutter_tutorial_3"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB8M-hSNmlC5VNiq5mqN9MybHhU7L6gatg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
